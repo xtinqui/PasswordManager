@@ -37,5 +37,37 @@ namespace PasswordManager
                 accountsDataGridView.Rows[rowIndex].Tag = account;
             }
         }
+        private Account? GetSelectedAccount()
+        {
+            if (accountsDataGridView.SelectedRows.Count == 0)
+            {
+                return null;
+            }
+
+            return accountsDataGridView.SelectedRows[0].Tag as Account;
+        }
+        private void deleteAccountButton_Click(object sender, EventArgs e)
+        {
+            Account? selectedAccount = GetSelectedAccount();
+
+            if (selectedAccount == null)
+            {
+                MessageBox.Show("Please select an account.");
+                return;
+            }
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete this account?",
+                "Confirm deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                accountManager.DeleteAccount(selectedAccount);
+                RefreshAccountsTable();
+            }
+        }
     }
 }

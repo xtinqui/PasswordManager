@@ -147,7 +147,7 @@
             addAccountButton.TabIndex = 2;
             addAccountButton.Text = "Add Account";
             addAccountButton.UseVisualStyleBackColor = true;
-            addAccountButton.Click += this.addAccountButton_Click;
+            addAccountButton.Click += addAccountButton_Click;
             // 
             // editAccountButton
             // 
@@ -170,6 +170,7 @@
             deleteAccountButton.TabIndex = 4;
             deleteAccountButton.Text = "Delete";
             deleteAccountButton.UseVisualStyleBackColor = true;
+            deleteAccountButton.Click += deleteAccountButton_Click;
             // 
             // showPasswordButton
             // 
