@@ -159,6 +159,7 @@
             editAccountButton.TabIndex = 3;
             editAccountButton.Text = "Edit";
             editAccountButton.UseVisualStyleBackColor = true;
+            editAccountButton.Click += editAccountButton_Click;
             // 
             // deleteAccountButton
             // 

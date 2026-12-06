@@ -48,7 +48,7 @@ namespace PasswordManager
         {
             return !string.IsNullOrWhiteSpace(serviceTextBox.Text)
                 && !string.IsNullOrWhiteSpace(usernameTextBox.Text)
-                && !string.IsNullOrWhiteSpace(passwordTextBox.Text);
+                && (isEditMode || !string.IsNullOrWhiteSpace(passwordTextBox.Text));
         }
     }
 }
