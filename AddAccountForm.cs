@@ -6,10 +6,23 @@ namespace PasswordManager
     public partial class AddAccountForm : Form
     {
         public Account NewAccount { get; private set; } = new Account();
+        private readonly bool isEditMode = false;
 
         public AddAccountForm()
         {
             InitializeComponent();
+        }
+
+        public AddAccountForm(Account account) : this()
+        {
+            isEditMode = true;
+            Text = "Edit Account";
+            saveAccountButton.Text = "Save Changes";
+            passwordLabel.Text = "New Password (optional)";
+
+            serviceTextBox.Text = account.Service;
+            usernameTextBox.Text = account.Username;
+            NewAccount.Password = account.Password;
         }
 
         private void saveAccountButton_Click(object sender, EventArgs e)
@@ -22,7 +35,10 @@ namespace PasswordManager
 
             NewAccount.Service = serviceTextBox.Text.Trim();
             NewAccount.Username = usernameTextBox.Text.Trim();
-            NewAccount.Password = passwordTextBox.Text;
+            if (!string.IsNullOrEmpty(passwordTextBox.Text))
+            {
+                NewAccount.Password = passwordTextBox.Text;
+            }
 
             DialogResult = DialogResult.OK;
             Close();

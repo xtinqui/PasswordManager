@@ -20,5 +20,11 @@ namespace PasswordManager
         {
             accounts.Remove(account);
         }
+        public void UpdateAccount(Account originalAccount, Account updatedAccount)
+        {
+            originalAccount.Service = updatedAccount.Service;
+            originalAccount.Username = updatedAccount.Username;
+            originalAccount.Password = updatedAccount.Password;
+        }
     }
 }

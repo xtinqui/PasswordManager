@@ -69,5 +69,24 @@ namespace PasswordManager
                 RefreshAccountsTable();
             }
         }
+        private void editAccountButton_Click(object sender, EventArgs e)
+        {
+            Account? selectedAccount = GetSelectedAccount();
+
+            if (selectedAccount == null)
+            {
+                MessageBox.Show("Please select an account.");
+                return;
+            }
+
+            using (AddAccountForm editAccountForm = new AddAccountForm(selectedAccount))
+            {
+                if (editAccountForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    accountManager.UpdateAccount(selectedAccount, editAccountForm.NewAccount);
+                    RefreshAccountsTable();
+                }
+            }
+        }
     }
 }
