@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             platformPanel = new Panel();
             allAccountsButton = new Button();
             platformsLabel = new Label();
@@ -41,6 +41,7 @@
             editAccountButton = new Button();
             deleteAccountButton = new Button();
             showPasswordButton = new Button();
+            platformsFlowLayoutPanel = new FlowLayoutPanel();
             platformPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)accountsDataGridView).BeginInit();
             SuspendLayout();
@@ -48,6 +49,7 @@
             // platformPanel
             // 
             platformPanel.BackColor = Color.Gainsboro;
+            platformPanel.Controls.Add(platformsFlowLayoutPanel);
             platformPanel.Controls.Add(allAccountsButton);
             platformPanel.Controls.Add(platformsLabel);
             platformPanel.Dock = DockStyle.Left;
@@ -60,7 +62,7 @@
             // 
             allAccountsButton.Cursor = Cursors.Hand;
             allAccountsButton.Font = new Font("Segoe UI", 11F);
-            allAccountsButton.Location = new Point(37, 144);
+            allAccountsButton.Location = new Point(37, 129);
             allAccountsButton.Name = "allAccountsButton";
             allAccountsButton.Size = new Size(323, 82);
             allAccountsButton.TabIndex = 1;
@@ -86,14 +88,14 @@
             accountsDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             accountsDataGridView.BackgroundColor = Color.White;
             accountsDataGridView.BorderStyle = BorderStyle.Fixed3D;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             accountsDataGridView.ColumnHeadersHeight = 70;
             accountsDataGridView.Columns.AddRange(new DataGridViewColumn[] { serviceColumn, usernameColumn, passwordColumn });
             accountsDataGridView.Location = new Point(437, 144);
@@ -184,6 +186,16 @@
             showPasswordButton.Text = "Show Password";
             showPasswordButton.UseVisualStyleBackColor = true;
             // 
+            // platformsFlowLayoutPanel
+            // 
+            platformsFlowLayoutPanel.AutoScroll = true;
+            platformsFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            platformsFlowLayoutPanel.Location = new Point(37, 255);
+            platformsFlowLayoutPanel.Name = "platformsFlowLayoutPanel";
+            platformsFlowLayoutPanel.Size = new Size(323, 580);
+            platformsFlowLayoutPanel.TabIndex = 2;
+            platformsFlowLayoutPanel.WrapContents = false;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -219,5 +231,6 @@
         private Button editAccountButton;
         private Button deleteAccountButton;
         private Button showPasswordButton;
+        private FlowLayoutPanel platformsFlowLayoutPanel;
     }
 }
