@@ -30,6 +30,20 @@ namespace PasswordManager
 
             return platforms;
         }
+        public List<Account> GetAccountsByPlatform(string platform)
+        {
+            List<Account> filteredAccounts = new List<Account>();
+
+            foreach (Account account in accounts)
+            {
+                if (account.Service == platform)
+                {
+                    filteredAccounts.Add(account);
+                }
+            }
+
+            return filteredAccounts;
+        }
 
         public void DeleteAccount(Account account)
         {

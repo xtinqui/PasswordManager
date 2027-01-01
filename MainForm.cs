@@ -1,5 +1,6 @@
 using System;
 using System.Windows.Forms;
+using System.Collections.Generic;
 
 namespace PasswordManager
 {
@@ -26,15 +27,21 @@ namespace PasswordManager
         }
         private void RefreshAccountsTable()
         {
+            DisplayAccounts(accountManager.GetAccounts());
+        }
+
+        private void DisplayAccounts(List<Account> accountsToDisplay)
+        {
             accountsDataGridView.Rows.Clear();
 
-            foreach (Account account in accountManager.GetAccounts())
+            foreach (Account account in accountsToDisplay)
             {
                 int rowIndex = accountsDataGridView.Rows.Add(
                     account.Service,
                     account.Username,
                     "********"
                 );
+
                 accountsDataGridView.Rows[rowIndex].Tag = account;
             }
         }
@@ -52,8 +59,18 @@ namespace PasswordManager
                 platformButton.Cursor = allAccountsButton.Cursor;
                 platformButton.UseVisualStyleBackColor = true;
                 platformButton.Margin = new Padding(0, 0, 0, 10);
+                platformButton.Click += PlatformButton_Click;
 
                 platformsFlowLayoutPanel.Controls.Add(platformButton);
+            }
+        }
+        private void PlatformButton_Click(object sender, EventArgs e)
+        {
+            if (sender is Button clickedButton)
+            {
+                string platform = clickedButton.Text;
+
+                DisplayAccounts(accountManager.GetAccountsByPlatform(platform));
             }
         }
         private Account? GetSelectedAccount()
