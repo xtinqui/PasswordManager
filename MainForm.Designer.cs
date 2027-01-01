@@ -118,6 +118,7 @@
             accountsDataGridView.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             accountsDataGridView.Size = new Size(1094, 554);
             accountsDataGridView.TabIndex = 1;
+            accountsDataGridView.SelectionChanged += accountsDataGridView_SelectionChanged;
             // 
             // serviceColumn
             // 
@@ -196,6 +197,7 @@
             showPasswordButton.TabIndex = 5;
             showPasswordButton.Text = "Show Password";
             showPasswordButton.UseVisualStyleBackColor = true;
+            showPasswordButton.Click += showPasswordButton_Click;
             // 
             // MainForm
             // 

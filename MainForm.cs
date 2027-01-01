@@ -7,6 +7,9 @@ namespace PasswordManager
     public partial class MainForm : Form
     {
         private readonly AccountManager accountManager = new AccountManager();
+        // Magické konstanty
+        private const string HiddenPassword = "********";
+        private const int PasswordColumnIndex = 2;
 
         public MainForm()
         {
@@ -41,10 +44,17 @@ namespace PasswordManager
                 int rowIndex = accountsDataGridView.Rows.Add(
                     account.Service,
                     account.Username,
-                    "********"
+                    HiddenPassword
                 );
 
                 accountsDataGridView.Rows[rowIndex].Tag = account;
+            }
+        }
+        private void HidePasswords()
+        {
+            foreach (DataGridViewRow row in accountsDataGridView.Rows)
+            {
+                row.Cells[PasswordColumnIndex].Value = HiddenPassword;
             }
         }
         private void RefreshPlatforms()
@@ -132,6 +142,31 @@ namespace PasswordManager
         private void allAccountsButton_Click(object sender, EventArgs e)
         {
             RefreshAccountsTable();
+        }
+
+        private void showPasswordButton_Click(object sender, EventArgs e)
+        {
+            Account? selectedAccount = GetSelectedAccount();
+
+            if (selectedAccount == null)
+            {
+                MessageBox.Show("Please select an account.");
+                return;
+            }
+
+            using (MainPasswordForm mainPasswordForm = new MainPasswordForm())
+            {
+                if (mainPasswordForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    accountsDataGridView.SelectedRows[0].Cells[PasswordColumnIndex].Value =
+                        selectedAccount.Password;
+                }
+            }
+        }
+
+        private void accountsDataGridView_SelectionChanged(object sender, EventArgs e)
+        {
+            HidePasswords();
         }
     }
 }
