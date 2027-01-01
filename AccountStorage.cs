@@ -7,14 +7,30 @@ namespace PasswordManager
     internal class AccountStorage
     {
         private const string FilePath = "accounts.xml";
+        private readonly PasswordEncryption passwordEncryption =
+    new PasswordEncryption();
 
         public void SaveAccounts(List<Account> accounts)
         {
+            List<Account> encryptedAccounts = new List<Account>();
+
+            foreach (Account account in accounts)
+            {
+                Account encryptedAccount = new Account();
+
+                encryptedAccount.Service = account.Service;
+                encryptedAccount.Username = account.Username;
+                encryptedAccount.Password =
+                    passwordEncryption.Encrypt(account.Password);
+
+                encryptedAccounts.Add(encryptedAccount);
+            }
+
             XmlSerializer serializer = new XmlSerializer(typeof(List<Account>));
 
             using (StreamWriter writer = new StreamWriter(FilePath))
             {
-                serializer.Serialize(writer, accounts);
+                serializer.Serialize(writer, encryptedAccounts);
             }
         }
         public List<Account> LoadAccounts()
@@ -28,7 +44,16 @@ namespace PasswordManager
 
             using (StreamReader reader = new StreamReader(FilePath))
             {
-                return (List<Account>)serializer.Deserialize(reader)!;
+                List<Account> loadedAccounts =
+                    (List<Account>)serializer.Deserialize(reader)!;
+
+                foreach (Account account in loadedAccounts)
+                {
+                    account.Password =
+                        passwordEncryption.Decrypt(account.Password);
+                }
+
+                return loadedAccounts;
             }
         }
     }
