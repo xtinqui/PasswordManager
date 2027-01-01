@@ -47,8 +47,11 @@ namespace PasswordManager
                 Button platformButton = new Button();
 
                 platformButton.Text = platform;
-                platformButton.Width = 150;
-                platformButton.Height = 40;
+                platformButton.Size = allAccountsButton.Size;
+                platformButton.Font = allAccountsButton.Font;
+                platformButton.Cursor = allAccountsButton.Cursor;
+                platformButton.UseVisualStyleBackColor = true;
+                platformButton.Margin = new Padding(0, 0, 0, 10);
 
                 platformsFlowLayoutPanel.Controls.Add(platformButton);
             }
