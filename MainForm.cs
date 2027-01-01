@@ -19,7 +19,8 @@ namespace PasswordManager
                 if (addAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
                     accountManager.AddAccount(addAccountForm.NewAccount);
-                    RefreshAccountsTable();
+                    RefreshAccountsTable(); 
+                    RefreshPlatforms();
                 }
             }
         }
@@ -35,6 +36,21 @@ namespace PasswordManager
                     "********"
                 );
                 accountsDataGridView.Rows[rowIndex].Tag = account;
+            }
+        }
+        private void RefreshPlatforms()
+        {
+            platformsFlowLayoutPanel.Controls.Clear();
+
+            foreach (string platform in accountManager.GetPlatforms())
+            {
+                Button platformButton = new Button();
+
+                platformButton.Text = platform;
+                platformButton.Width = 150;
+                platformButton.Height = 40;
+
+                platformsFlowLayoutPanel.Controls.Add(platformButton);
             }
         }
         private Account? GetSelectedAccount()
@@ -67,6 +83,7 @@ namespace PasswordManager
             {
                 accountManager.DeleteAccount(selectedAccount);
                 RefreshAccountsTable();
+                RefreshPlatforms();
             }
         }
         private void editAccountButton_Click(object sender, EventArgs e)
@@ -84,6 +101,7 @@ namespace PasswordManager
                 if (editAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
                     accountManager.UpdateAccount(selectedAccount, editAccountForm.NewAccount);
+                    RefreshPlatforms();
                     RefreshAccountsTable();
                 }
             }

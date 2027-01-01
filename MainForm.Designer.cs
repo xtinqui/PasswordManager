@@ -28,8 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             platformPanel = new Panel();
+            platformsFlowLayoutPanel = new FlowLayoutPanel();
             allAccountsButton = new Button();
             platformsLabel = new Label();
             accountsDataGridView = new DataGridView();
@@ -41,7 +42,6 @@
             editAccountButton = new Button();
             deleteAccountButton = new Button();
             showPasswordButton = new Button();
-            platformsFlowLayoutPanel = new FlowLayoutPanel();
             platformPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)accountsDataGridView).BeginInit();
             SuspendLayout();
@@ -57,6 +57,16 @@
             platformPanel.Name = "platformPanel";
             platformPanel.Size = new Size(400, 881);
             platformPanel.TabIndex = 0;
+            // 
+            // platformsFlowLayoutPanel
+            // 
+            platformsFlowLayoutPanel.AutoScroll = true;
+            platformsFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            platformsFlowLayoutPanel.Location = new Point(37, 244);
+            platformsFlowLayoutPanel.Name = "platformsFlowLayoutPanel";
+            platformsFlowLayoutPanel.Size = new Size(323, 580);
+            platformsFlowLayoutPanel.TabIndex = 0;
+            platformsFlowLayoutPanel.WrapContents = false;
             // 
             // allAccountsButton
             // 
@@ -88,14 +98,14 @@
             accountsDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             accountsDataGridView.BackgroundColor = Color.White;
             accountsDataGridView.BorderStyle = BorderStyle.Fixed3D;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = SystemColors.Control;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             accountsDataGridView.ColumnHeadersHeight = 70;
             accountsDataGridView.Columns.AddRange(new DataGridViewColumn[] { serviceColumn, usernameColumn, passwordColumn });
             accountsDataGridView.Location = new Point(437, 144);
@@ -185,16 +195,6 @@
             showPasswordButton.TabIndex = 5;
             showPasswordButton.Text = "Show Password";
             showPasswordButton.UseVisualStyleBackColor = true;
-            // 
-            // platformsFlowLayoutPanel
-            // 
-            platformsFlowLayoutPanel.AutoScroll = true;
-            platformsFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
-            platformsFlowLayoutPanel.Location = new Point(37, 255);
-            platformsFlowLayoutPanel.Name = "platformsFlowLayoutPanel";
-            platformsFlowLayoutPanel.Size = new Size(323, 580);
-            platformsFlowLayoutPanel.TabIndex = 2;
-            platformsFlowLayoutPanel.WrapContents = false;
             // 
             // MainForm
             // 
