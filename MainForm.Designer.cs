@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             platformPanel = new Panel();
             platformsFlowLayoutPanel = new FlowLayoutPanel();
             allAccountsButton = new Button();
@@ -78,6 +78,7 @@
             allAccountsButton.TabIndex = 1;
             allAccountsButton.Text = "All Accounts";
             allAccountsButton.UseVisualStyleBackColor = true;
+            allAccountsButton.Click += allAccountsButton_Click;
             // 
             // platformsLabel
             // 
@@ -98,14 +99,14 @@
             accountsDataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             accountsDataGridView.BackgroundColor = Color.White;
             accountsDataGridView.BorderStyle = BorderStyle.Fixed3D;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = SystemColors.Control;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            accountsDataGridView.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             accountsDataGridView.ColumnHeadersHeight = 70;
             accountsDataGridView.Columns.AddRange(new DataGridViewColumn[] { serviceColumn, usernameColumn, passwordColumn });
             accountsDataGridView.Location = new Point(437, 144);

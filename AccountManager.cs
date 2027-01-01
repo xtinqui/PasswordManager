@@ -5,10 +5,15 @@ namespace PasswordManager
     public class AccountManager
     {
         private readonly List<Account> accounts = new List<Account>();
-
+        private readonly AccountStorage accountStorage = new AccountStorage();
+        public AccountManager()
+        {
+            accounts = accountStorage.LoadAccounts();
+        }
         public void AddAccount(Account account)
         {
             accounts.Add(account);
+            accountStorage.SaveAccounts(accounts);
         }
 
         public List<Account> GetAccounts()
@@ -48,12 +53,14 @@ namespace PasswordManager
         public void DeleteAccount(Account account)
         {
             accounts.Remove(account);
+            accountStorage.SaveAccounts(accounts);
         }
         public void UpdateAccount(Account originalAccount, Account updatedAccount)
         {
             originalAccount.Service = updatedAccount.Service;
             originalAccount.Username = updatedAccount.Username;
             originalAccount.Password = updatedAccount.Password;
+            accountStorage.SaveAccounts(accounts);
         }
     }
 }

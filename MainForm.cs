@@ -11,6 +11,8 @@ namespace PasswordManager
         public MainForm()
         {
             InitializeComponent();
+            RefreshAccountsTable();
+            RefreshPlatforms();
         }
 
         private void addAccountButton_Click(object sender, EventArgs e)
@@ -20,7 +22,7 @@ namespace PasswordManager
                 if (addAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
                     accountManager.AddAccount(addAccountForm.NewAccount);
-                    RefreshAccountsTable(); 
+                    RefreshAccountsTable();
                     RefreshPlatforms();
                 }
             }
@@ -125,6 +127,11 @@ namespace PasswordManager
                     RefreshAccountsTable();
                 }
             }
+        }
+
+        private void allAccountsButton_Click(object sender, EventArgs e)
+        {
+            RefreshAccountsTable();
         }
     }
 }
