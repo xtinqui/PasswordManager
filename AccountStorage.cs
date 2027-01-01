@@ -28,9 +28,21 @@ namespace PasswordManager
 
             XmlSerializer serializer = new XmlSerializer(typeof(List<Account>));
 
-            using (StreamWriter writer = new StreamWriter(FilePath))
+            //ošetření
+            try
             {
-                serializer.Serialize(writer, encryptedAccounts);
+                using (StreamWriter writer = new StreamWriter(FilePath))
+                {
+                    serializer.Serialize(writer, encryptedAccounts);
+                }
+            }
+            catch (IOException ex)
+            {
+                throw new IOException("Unable to save accounts.", ex);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                throw new IOException("Access to the file was denied.", ex);
             }
         }
         public List<Account> LoadAccounts()

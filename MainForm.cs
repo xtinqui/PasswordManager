@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using System.Collections.Generic;
 
@@ -7,7 +7,7 @@ namespace PasswordManager
     public partial class MainForm : Form
     {
         private readonly AccountManager accountManager = new AccountManager();
-        // Magick� konstanty
+        // Magické konstanty
         private const string HiddenPassword = "********";
         private const int PasswordColumnIndex = 2;
 
@@ -24,9 +24,17 @@ namespace PasswordManager
             {
                 if (addAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
-                    accountManager.AddAccount(addAccountForm.NewAccount);
-                    RefreshAccountsTable();
-                    RefreshPlatforms();
+                    // ošetření
+                    try
+                    {
+                        accountManager.AddAccount(addAccountForm.NewAccount);
+                        RefreshAccountsTable();
+                        RefreshPlatforms();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
                 }
             }
         }
@@ -113,9 +121,16 @@ namespace PasswordManager
 
             if (result == DialogResult.Yes)
             {
-                accountManager.DeleteAccount(selectedAccount);
-                RefreshAccountsTable();
-                RefreshPlatforms();
+                try
+                {
+                    accountManager.DeleteAccount(selectedAccount);
+                    RefreshAccountsTable();
+                    RefreshPlatforms();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
         private void editAccountButton_Click(object sender, EventArgs e)
@@ -132,9 +147,17 @@ namespace PasswordManager
             {
                 if (editAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
-                    accountManager.UpdateAccount(selectedAccount, editAccountForm.NewAccount);
-                    RefreshPlatforms();
-                    RefreshAccountsTable();
+                    // ošetření
+                    try
+                    {
+                        accountManager.UpdateAccount(selectedAccount, editAccountForm.NewAccount);
+                        RefreshPlatforms();
+                        RefreshAccountsTable();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message);
+                    }
                 }
             }
         }
