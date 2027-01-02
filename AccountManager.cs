@@ -4,8 +4,10 @@ namespace PasswordManager
 {
     public class AccountManager
     {
-        private readonly List<Account> accounts = new List<Account>();
+        private readonly List<Account> accounts;
         private readonly AccountStorage accountStorage = new AccountStorage();
+        
+        // Načteme uložené účty
         public AccountManager()
         {
             accounts = accountStorage.LoadAccounts();
@@ -16,11 +18,13 @@ namespace PasswordManager
             accountStorage.SaveAccounts(accounts);
         }
 
+        // Vrací kopii seznamu, aby nebylo možné měnit jeho strukturu
         public List<Account> GetAccounts()
         {
             return new List<Account>(accounts);
         }
 
+        // Vrací seznam platforem bez opakujících se názvů
         public List<string> GetPlatforms()
         {
             List<string> platforms = new List<string>();
@@ -35,6 +39,8 @@ namespace PasswordManager
 
             return platforms;
         }
+
+        // Vrací pouze účty patřící do zvolené platformy
         public List<Account> GetAccountsByPlatform(string platform)
         {
             List<Account> filteredAccounts = new List<Account>();

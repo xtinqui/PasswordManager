@@ -13,6 +13,7 @@ namespace PasswordManager
             InitializeComponent();
         }
 
+        // Předvyplní se údaje při úpravě existujícího účtu
         public AddAccountForm(Account account) : this()
         {
             isEditMode = true;
@@ -35,6 +36,7 @@ namespace PasswordManager
 
             NewAccount.Service = serviceTextBox.Text.Trim();
             NewAccount.Username = usernameTextBox.Text.Trim();
+            // Prázdné pole ponechá půchodní heslo
             if (!string.IsNullOrEmpty(passwordTextBox.Text))
             {
                 NewAccount.Password = passwordTextBox.Text;
@@ -44,6 +46,7 @@ namespace PasswordManager
             Close();
         }
 
+        // Heslo je povinné při přidávání účtu a nepovinné při úpravě
         private bool AreInputsValid()
         {
             return !string.IsNullOrWhiteSpace(serviceTextBox.Text)

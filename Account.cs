@@ -1,5 +1,6 @@
 ﻿namespace PasswordManager
 {
+    // Datový model uloženého účtu
     public class Account
     {
         public string Service { get; set; } = "";

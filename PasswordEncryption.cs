@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace PasswordManager
+﻿namespace PasswordManager
 {
     internal class PasswordEncryption
     {
+        // Caserova šifra - nevhodná pro skutečné zabezpečení
         private const int Shift = 3;
 
         public string Encrypt(string text)

@@ -10,6 +10,7 @@ namespace PasswordManager
         // Magické konstanty
         private const string HiddenPassword = "********";
         private const int PasswordColumnIndex = 2;
+        private const int PlatformButtonSpacing = 10;
 
         public MainForm()
         {
@@ -24,7 +25,7 @@ namespace PasswordManager
             {
                 if (addAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
-                    // ošetření
+                    // Ošetření
                     try
                     {
                         accountManager.AddAccount(addAccountForm.NewAccount);
@@ -54,7 +55,7 @@ namespace PasswordManager
                     account.Username,
                     HiddenPassword
                 );
-
+                // Tag uchovává odkaz na účet pro pozdější úpravu nebo smazání
                 accountsDataGridView.Rows[rowIndex].Tag = account;
             }
         }
@@ -65,6 +66,7 @@ namespace PasswordManager
                 row.Cells[PasswordColumnIndex].Value = HiddenPassword;
             }
         }
+        // Vytvoří tlačítka podle uložených platforem
         private void RefreshPlatforms()
         {
             platformsFlowLayoutPanel.Controls.Clear();
@@ -78,7 +80,7 @@ namespace PasswordManager
                 platformButton.Font = allAccountsButton.Font;
                 platformButton.Cursor = allAccountsButton.Cursor;
                 platformButton.UseVisualStyleBackColor = true;
-                platformButton.Margin = new Padding(0, 0, 0, 10);
+                platformButton.Margin = new Padding(0, 0, 0, PlatformButtonSpacing);
                 platformButton.Click += PlatformButton_Click;
 
                 platformsFlowLayoutPanel.Controls.Add(platformButton);
@@ -147,7 +149,7 @@ namespace PasswordManager
             {
                 if (editAccountForm.ShowDialog(this) == DialogResult.OK)
                 {
-                    // ošetření
+                    // Ošetření
                     try
                     {
                         accountManager.UpdateAccount(selectedAccount, editAccountForm.NewAccount);
@@ -179,6 +181,7 @@ namespace PasswordManager
 
             using (MainPasswordForm mainPasswordForm = new MainPasswordForm())
             {
+                // Heslo zobrazeno po ověření hlavního hesla
                 if (mainPasswordForm.ShowDialog(this) == DialogResult.OK)
                 {
                     accountsDataGridView.SelectedRows[0].Cells[PasswordColumnIndex].Value =
@@ -189,6 +192,7 @@ namespace PasswordManager
 
         private void accountsDataGridView_SelectionChanged(object sender, EventArgs e)
         {
+            // Při vybrání jiného účtu se heslo skryje
             HidePasswords();
         }
     }
